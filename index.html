@@ -13,12 +13,12 @@
     opacity: 1;  }
   #splash.done { display: none; }
   #mascot { flex: 0 0 auto; width: 39%; height: 88%; object-fit: contain; object-position: center; }
-  #brand { flex: 1 1 auto; min-width: 0; padding: 0 clamp(6px, 1.6vw, 28px) 0 clamp(2px, 1vw, 16px); text-align: left;
+  #brand { --k: 1; flex: 1 1 auto; min-width: 0; padding: 0 clamp(6px, 1.6vw, 28px) 0 clamp(2px, 1vw, 16px); text-align: left;
     display: flex; flex-direction: column; gap: clamp(0px, .3vh, 6px); line-height: .95;
     font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; font-weight: 700; }
   #brand .by, #brand .who { margin: 0; white-space: nowrap; }
-  #brand .by { color: #fff; font-size: min(11.1vw, 22vh); text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
-  #brand .who { color: #efdba6; font-size: min(14.6vw, 30vh); text-shadow: 0 2px 8px rgba(0, 0, 0, .85); }
+  #brand .by { color: #fff; font-size: calc(var(--k, 1) * min(11.1vw, 22vh)); text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
+  #brand .who { color: #efdba6; font-size: calc(var(--k, 1) * min(14.6vw, 30vh)); text-shadow: 0 2px 8px rgba(0, 0, 0, .85); }
   /* The status is a corner line of text, not a box, so nothing covers the picture; it fades out with the splash. */
   #toast { position: fixed; left: 10px; bottom: 8px; z-index: 2; padding: 0; background: none; border: 0; text-align: left;
     font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive; font-size: 12px; line-height: 1.25; color: #fff;
@@ -35,5 +35,28 @@
 </div>
 <div id="toast"><span id="status">Loading…</span><div id="bar"></div></div>
 <script src="index.js"></script>
+<script>
+(function () {
+  var sp = document.getElementById('splash'), br = document.getElementById('brand');
+  if (!sp || !br) return;
+  function textBox(p) { var r = document.createRange(); r.selectNodeContents(p); return r.getBoundingClientRect(); }
+  function fit() {
+    var box = sp.getBoundingClientRect(), k = 1, i, a = [], w = 0, h = 0;
+    br.style.setProperty('--k', '1');
+    for (i = 0; i < 60; i++) {
+      box = sp.getBoundingClientRect();
+      a = Array.prototype.map.call(br.children, textBox);
+      w = Math.max.apply(null, a.map(function (r) { return r.right; }));
+      h = Math.max.apply(null, a.map(function (r) { return r.bottom; }));
+      if (w <= box.right - 8 && h <= box.bottom - 6 && Math.min.apply(null, a.map(function (r) { return r.left; })) >= box.left + 6) return;
+      k -= 0.04;
+      if (k < 0.25) return;
+      br.style.setProperty('--k', String(k));
+    }
+  }
+  fit();
+  addEventListener('resize', fit);
+})();
+</script>
 </body>
 </html>
