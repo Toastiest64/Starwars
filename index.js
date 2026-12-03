@@ -20,14 +20,14 @@
       const orig = console[k].bind(console);
       console[k] = (...a) => {
         const s = a.map((x) => String(x)).join(' ');
-        if (DIAG_TAG.test(s)) window.__diag.push(s);   // only the lines a flag produced; the console keeps the rest
+        if (DIAG_TAG.test(s)) window.__diag.push(s);
         orig(...a);
       };
     }
   }
 
   if (/([?&])perf=1(&|$)/.test(location.search)) {
-    let lt = [];   // long-task durations since the last window
+    let lt = [];
     try {
       new PerformanceObserver((l) => { for (const e of l.getEntries()) lt.push(e.duration); })
         .observe({ type: 'longtask', buffered: true });
@@ -75,8 +75,7 @@
 
     const glue = man.files.find((f) => f.kind === 'glue');
     if (!glue) throw new Error('manifest has no glue script');
-    await fetchChecked(glue);   // verify it before running it
-
+    await fetchChecked(glue);
     let imgBytes = null;
     if (blobs['libg.img']) imgBytes = new Uint8Array(await (await fetch(blobs['libg.img'])).arrayBuffer());
     say('Starting…', 100);
@@ -88,7 +87,7 @@
       setStatus: (t) => {
         if (t) { status.textContent = t; return; }
         document.getElementById('toast').classList.add('done');
-        const sp = document.getElementById('loading');   // the loading screen only covers the black canvas: lift it with the status
+        const sp = document.getElementById('loading');
         if (sp) sp.classList.add('done');
       },
       preRun: [() => {
@@ -100,7 +99,7 @@
           if (!made.has(dir)) { FS.mkdirTree(dir); made.add(dir); }
           FS.writeFile(full, assets.subarray(o, o + dl)); o += dl;
         }
-        assets = null;   // the filesystem owns the bytes now: holding this doubled the page's memory
+        assets = null;
       }, () => {
         if (imgBytes) { FS.writeFile('/libg.img', imgBytes); imgBytes = null; }
       }],
@@ -108,7 +107,7 @@
      const canvas = Module.canvas;
     const SURFACE_MAX = 1280;
     const surfaceSize = () => {
-      const dpr = Math.min(2, window.devicePixelRatio || 1);   // beyond 2x the extra pixels cost more than they show
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
       let w = Math.max(240, Math.round(window.innerWidth * dpr));
       let h = Math.max(240, Math.round(window.innerHeight * dpr));
       const k = Math.min(1, SURFACE_MAX / Math.max(w, h));
@@ -120,15 +119,15 @@
     const send = () => { if (wantSize && Module._web_resize) { Module._web_resize(wantSize[0], wantSize[1]); wantSize = null; } };
     const fit = () => {
       const [w, h] = surfaceSize();
-      // Under 4 px the window is not really changing size, and a 1 px flip-flop would restage the game each way.
+
       if (Math.abs(w - gameW) < 4 && Math.abs(h - gameH) < 4) return;
       gameW = w; gameH = h;
       wantSize = [w, h];
       send();
     };
     addEventListener('resize', fit);
-    fit();   // the runtime is not up yet, so this only records the size; onRuntimeInitialized sends it
-    const live = new Map();   // pointer id -> its last point in game pixels
+    fit();
+    const live = new Map();
     const gameXY = (e) => {
       const r = canvas.getBoundingClientRect();
       return [Math.round((e.clientX - r.left) * gameW / (r.width || 1)),
