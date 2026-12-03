@@ -88,7 +88,7 @@
       setStatus: (t) => {
         if (t) { status.textContent = t; return; }
         document.getElementById('toast').classList.add('done');
-        const sp = document.getElementById('splash');   // the splash only covers the black canvas: lift it with the status
+        const sp = document.getElementById('loading');   // the loading screen only covers the black canvas: lift it with the status
         if (sp) sp.classList.add('done');
       },
       preRun: [() => {
