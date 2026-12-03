@@ -22,7 +22,7 @@
   },
   {
    "name": "libg.js",
-   "path": "engine/libg.v2.js",
+   "path": "engine/libg.js",
    "sha256": "88c2e83a4df16320180753cc3bcaadd763d4372b7a2eaeb7d59136cf38eaa534",
    "size": 248112,
    "raw": 248112,

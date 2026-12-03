@@ -162,7 +162,7 @@
     Module.onRuntimeInitialized = () => { if (bootFit) bootFit(); send(); };
 
     const sc = document.createElement('script');
-    sc.src = base + (glue.path || glue.name) + '?h=' + glue.sha256.slice(0, 16);
+    sc.src = base + (glue.path || glue.name) + '?h=' + glue.sha256.slice(0, 16) + '&v=2';
     document.body.appendChild(sc);
   }
 
