@@ -79,9 +79,7 @@
     let imgBytes = null;
     if (blobs['libg.img']) imgBytes = new Uint8Array(await (await fetch(blobs['libg.img'])).arrayBuffer());
     say('Starting…', 100);
-    // Saves: the guest keeps its state under /fs (settings, highscores, progress). MEMFS forgets it on reload,
-    // so mount IndexedDB at /fs, load the saved tree before main runs, and persist every write automatically.
-    // The database name includes the game folder because the ports share one GitHub Pages origin.
+
     const setupSaves = () => {
       let idbfs, F, dbName, mount, queue, dep = false, done = false;
       try {
@@ -116,7 +114,7 @@
         done = true;
         clearTimeout(timer);
         if (err) {
-          // Keep persistence off for this session: a late or partial populate must not overwrite the database.
+          // shut up
           console.warn('[save] could not load saves:', err);
         } else {
           idbfs.queuePersist = queue;
